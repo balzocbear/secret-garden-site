@@ -536,3 +536,9 @@ html.reveal-hero .hero-card{animation:riseTilt 1.2s var(--ease) .3s both}
   html.diving .page-bg,html.diving .page-haze{animation:none}
   .page-bg,.page-haze{translate:none}
 }
+
+/* PC : moins de calculs graphiques (fond fixe, pas de verre flouté) pour éviter le ralenti sur grand écran */
+@media (min-width:821px) and (hover:hover){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .page-haze{mix-blend-mode:normal;will-change:auto}.page-haze i{filter:none;animation:none!important}.page-grain::after{mix-blend-mode:normal;opacity:.06}.page-bg{will-change:auto}
+}
