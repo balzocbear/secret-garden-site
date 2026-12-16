@@ -57,7 +57,7 @@ const SITE = {
      duck      : de combien la musique baisse pendant la voix (0.4 = elle descend à 40 %)
      les volumes vont de 0 (muet) à 1 (fort) */
   sound: {
-    music:    "assets/audio/intro-music.mp3",
+    music:    "assets/audio/intro-music.mp3?v=2",
     voice:    "assets/audio/voix-secret-garden.mp3",
     ambience: "assets/audio/ambiance-bar.mp3",
     loopStart: 18.045,
