@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secret Garden · Soi 6 Pattaya</title>
+<script src="js/agegate.js?v=1" data-bar="Secret Garden"></script>
+<meta name="description" content="Secret Garden, girls bar on Soi 6, Pattaya. Neon, music and the sweetest girls on Soi 6. 20+ only.">
+<meta name="theme-color" content="#0b0610">
+<meta property="og:title" content="Secret Garden · Soi 6 Pattaya">
+<meta property="og:description" content="Soi 6's best-kept secret.">
+<meta property="og:image" content="assets/video/palmiers.webp">
+<link rel="icon" href="assets/logo/logo-text.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700;800&family=Yellowtail&family=DM+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>/* le visiteur a déjà passé l'intro pendant cette visite : on la saute */
+try{ if(sessionStorage.getItem('sg-in')) document.documentElement.classList.add('in'); }catch(e){}</script>
+
+<!-- 1. INTRO : le film d'ouverture en plein écran -->
+<div class="intro" id="intro" aria-label="Secret Garden">
+  <img class="in-poster" alt="">
+  <video class="in-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="in-shade" aria-hidden="true"></div>
+  <p class="in-open" aria-hidden="true" data-t="introOpen"></p>
+  <div class="in-ui">
+    <img class="in-logo" alt="Secret Garden">
+    <p class="in-line" data-t="introLine"></p>
+    <button class="enter" id="enterBtn" type="button">
+      <span class="enter-txt" data-t="enter">Enter</span>
+      <span class="enter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    </button>
+  </div>
+  <button class="in-snd" type="button" data-snd aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="sound">Sound</span></button>
+  <button class="in-skip" id="skipBtn" type="button"><span data-t="skip">Skip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 6-7 6M13 6l7 6-7 6"/></svg></button>
+</div>
+
+<!-- fond fixe de toute la page -->
+<div class="page-bg" aria-hidden="true"></div>
+<div class="page-haze" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="page-grain" aria-hidden="true"></div>
+
+<!-- 2. EN-TÊTE -->
+<header class="top" id="top">
+  <a class="live" id="liveBtn" href="#" target="_blank" rel="noopener"><i aria-hidden="true"></i><span data-t="live">Live</span></a>
+  <nav class="dock-nav" aria-label="Menu">
+    <a href="#bar"><b>01</b><span data-t="navBar"></span></a>
+    <a href="#girls"><b>02</b><span data-t="navGirls"></span></a>
+    <a class="dock-logo" href="#home" aria-label="Secret Garden"><img alt="Secret Garden"></a>
+    <a href="#stories"><b>03</b><span data-t="navStories"></span></a>
+    <a href="#nights"><b>04</b><span data-t="navNights"></span></a>
+    <a href="#find"><b>05</b><span data-t="navFind"></span></a>
+  </nav>
+  <div class="top-act">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="th">TH</button>
+    </div>
+    <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Sound">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- barre de menu du bas (téléphone) -->
+<nav class="tabbar" aria-label="Menu">
+  <a href="#bar"><svg viewBox="0 0 24 24"><path d="M6 4h12l-6 8zM12 12v7M8 20h8"/></svg><span data-t="navBar"></span></a>
+  <a href="#girls"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span data-t="navGirls"></span></a>
+  <a class="tab-mid" href="#stories"><em><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></em><span data-t="navStories"></span></a>
+  <a href="#nights"><svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg><span data-t="navNights"></span></a>
+  <a href="#find"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="navFind"></span></a>
+</nav>
+
+<main>
+  <!-- 3. ACCUEIL -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="eyebrow" id="openBox"><span data-t="eyebrow"></span><b class="open-st" id="openSt"><i aria-hidden="true"></i><span></span></b></p>
+        <h1 data-h="tagline"></h1>
+        <p class="lead" data-t="heroSub"></p>
+        <div class="ctas">
+          <a class="btn" href="#girls" data-t="ctaGirls"></a>
+          <a class="btn ghost" href="#find" data-t="ctaFind"></a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img class="hc-poster" alt="">
+        <video class="hc-vid" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+        <figcaption><span class="dot" aria-hidden="true"></span>secretgarden.soi6</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="tube" aria-hidden="true"></div>
+
+  <!-- 4. LE BAR : bande photomaton + polaroid -->
+  <section class="sec bar" id="bar">
+    <div class="wrap bar-in">
+      <div class="strip-wrap reveal">
+        <div class="strip" id="barPhotos"></div>
+        <span class="tape" aria-hidden="true"></span>
+        <div class="polaroid" id="barPolaroid"></div>
+      </div>
+      <div class="bar-txt reveal">
+        <p class="tag"><b>N°01</b><span data-t="barKicker"></span></p>
+        <h2 data-h="barTitle"></h2>
+        <ul class="lines" id="barLines"></ul>
+        <dl class="facts">
+          <div><dt>Soi 6</dt><dd>Pattaya</dd></div>
+          <div><dt data-t="hours"></dt><dd id="barHours"></dd></div>
+          <div><dt>20+</dt><dd>ID</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LES FILLES : le casting -->
+  <section class="sec girls" id="girls">
+    <div class="halftone" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="tag"><b>N°02</b><span data-t="girlsKicker"></span></p>
+        <h2 data-h="girlsTitle"></h2>
+        <p class="sub" data-t="girlsSub"></p>
+      </header>
+      <div class="g-grid" id="girlsGrid"></div>
+    </div>
+  </section>
+
+  <div class="tube" aria-hidden="true"></div>
+
+  <!-- 6. STORIES : bulles + téléphone -->
+  <section class="sec stories" id="stories">
+    <div class="wrap st-in">
+      <div class="st-txt reveal">
+        <p class="tag"><b>N°03</b><span data-t="storiesKicker"></span></p>
+        <h2 data-h="storiesTitle"></h2>
+        <p class="sub" data-t="storiesSub"></p>
+        <div class="bubbles" id="bubbles"></div>
+      </div>
+      <div class="phone reveal" id="phone">
+        <span class="ph-notch" aria-hidden="true"></span>
+        <img class="ph-poster" alt="">
+        <video class="ph-vid" muted playsinline loop preload="none" aria-hidden="true"></video>
+        <div class="ph-ui" aria-hidden="true"><span class="ph-bars"><i></i><i></i><i></i></span><span class="ph-name">secretgarden.soi6</span></div>
+        <button class="ph-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-t="watch"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SOIRÉES : les tickets -->
+  <section class="sec nights" id="nights">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="tag"><b>N°04</b><span data-t="nightsKicker"></span></p>
+        <h2 data-h="nightsTitle"></h2>
+        <p class="sub" data-t="nightsSub"></p>
+      </header>
+      <div class="tickets" id="events"></div>
+    </div>
+  </section>
+
+  <div class="tube" aria-hidden="true"></div>
+
+  <!-- 8. ACCÈS : la plaque de rue -->
+  <section class="sec find" id="find">
+    <div class="wrap find-in">
+      <div class="find-txt reveal">
+        <p class="tag"><b>N°05</b><span data-t="findKicker"></span></p>
+        <h2 data-h="findTitle"></h2>
+        <div class="sign" aria-hidden="true"><b>ซอย 6</b><span>SOI 6</span><small>PATTAYA · พัทยา</small></div>
+        <div class="card-info">
+          <div><span data-t="address"></span><b id="addr"></b></div>
+          <div><span data-t="hours"></span><b id="hours"></b></div>
+          <div id="lineRow" hidden><span>LINE</span><b id="line"></b></div>
+          <p class="follow" data-t="follow"></p>
+          <div class="socials" id="socials"></div>
+        </div>
+      </div>
+      <div class="map reveal" id="map">
+        <span class="pin" aria-hidden="true"></span>
+        <button class="btn ghost" type="button" id="mapBtn" data-t="showMap"></button>
+        <a class="map-link" id="mapLink" target="_blank" rel="noopener" data-t="openMaps"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. FOOTER : logo néon -->
+<footer class="foot">
+  <div class="foot-in">
+    <img class="foot-logo" alt="Secret Garden">
+    <p class="kana-s">シークレットガーデン · Soi 6 · Pattaya</p>
+    <div class="langs foot-langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="th">TH</button>
+    </div>
+    <p class="small" data-t="footer"></p>
+    <p class="small">© <span id="year"></span> Secret Garden</p>
+  </div>
+</footer>
+
+<!-- visionneuse photos -->
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <button class="lb-nav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img alt="">
+  <button class="lb-nav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="lb-count"></p>
+</div>
+
+<!-- visionneuse stories -->
+<div class="sv" id="sv" hidden>
+  <div class="sv-box">
+    <div class="sv-bars"></div>
+    <div class="sv-head"><img class="sv-av" alt=""><b>secretgarden.soi6</b>
+      <button class="sv-mute" type="button" aria-label="Sound">🔊</button>
+      <button class="sv-x" type="button" aria-label="Close">×</button></div>
+    <video playsinline preload="auto"></video>
+    <button class="sv-zone prev" type="button" aria-label="Previous"></button>
+    <button class="sv-zone next" type="button" aria-label="Next"></button>
+  </div>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="js/content.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

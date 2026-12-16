@@ -1,0 +1,8 @@
+{
+  // Site vitrine du Secret Garden (Soi 6, Pattaya), servi par Cloudflare Workers Static Assets.
+  "name": "secret-garden-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
