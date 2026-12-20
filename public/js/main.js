@@ -224,11 +224,17 @@ function photos(){
   if (I.live){ const l = $('#liveBtn'); l.href = I.live; l.hidden = false; }
 }
 
+/* bouton retour du téléphone : il ferme la visionneuse ouverte au lieu de quitter le site */
+const BK = { on: false, skip: 0 };
+const layerOpen = () => { if (!BK.on){ BK.on = true; history.pushState({ sg: 1 }, ''); } };
+const layerClosed = fromBack => { if (!BK.on) return; BK.on = false; if (fromBack !== true){ BK.skip++; history.back(); } };
+addEventListener('popstate', () => { if (BK.skip){ BK.skip--; return; } if (!$('#lb').hidden) lbClose(true); if (!$('#sv').hidden) svClose(true); });
+
 /* visionneuse photos */
 const LB = { list: [], i: 0 };
-function lb(list, i){ LB.list = list; LB.i = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden'; lbShow(); }
+function lb(list, i){ layerOpen(); LB.list = list; LB.i = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden'; lbShow(); }
 function lbShow(){ const n = LB.list.length; LB.i = (LB.i + n) % n; $('#lb img').src = LB.list[LB.i]; $('.lb-count').textContent = `${LB.i + 1} / ${n}`; }
-function lbClose(){ $('#lb').hidden = true; document.body.style.overflow = ''; }
+function lbClose(fromBack){ layerClosed(fromBack); $('#lb').hidden = true; document.body.style.overflow = ''; }
 $('.lb-x').addEventListener('click', lbClose);
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
 $('.lb-nav.prev').addEventListener('click', () => { LB.i--; lbShow(); });
@@ -250,7 +256,7 @@ function stories(){
   $('.sv-bars').innerHTML = ST.map(() => '<i><b></b></i>').join('');
 }
 const SV = { i: 0, raf: 0 };
-function sv(i){ $('#sv').hidden = false; document.body.style.overflow = 'hidden'; svGo(i); }
+function sv(i){ layerOpen(); $('#sv').hidden = false; document.body.style.overflow = 'hidden'; svGo(i); }
 function svGo(i){
   if (i < 0) i = 0;
   if (i >= ST.length) return svClose();
@@ -268,7 +274,7 @@ function svGo(i){
   };
   SV.raf = requestAnimationFrame(step);
 }
-function svClose(){ cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; }
+function svClose(fromBack){ layerClosed(fromBack); cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; }
 $('.sv-x').addEventListener('click', svClose);
 $('.sv-zone.prev').addEventListener('click', () => svGo(SV.i - 1));
 $('.sv-zone.next').addEventListener('click', () => svGo(SV.i + 1));
@@ -300,7 +306,7 @@ function map(){
   <rect width="400" height="420" fill="#14061a"/>
   <rect width="400" height="420" fill="url(#mGrid)"/>
   <path d="M0 0H52C44 80 58 160 46 240C38 320 54 380 48 420H0Z" fill="#0d2a3e"/>
-  <text x="18" y="330" transform="rotate(-90 18 330)" fill="#6fb7d8" opacity=".7" font-size="12" font-weight="800" letter-spacing="3">PATTAYA BAY</text>
+  <text x="22" y="235" transform="rotate(-90 22 235)" fill="#6fb7d8" opacity=".7" font-size="12" font-weight="800" letter-spacing="3">PATTAYA BAY</text>
   <g fill="none" stroke-linecap="round">
     <path d="M78 0V420" stroke="rgba(182,255,122,.45)" stroke-width="7"/>
     <path d="M330 0V420" stroke="rgba(182,255,122,.45)" stroke-width="9"/>
@@ -310,8 +316,8 @@ function map(){
     <path d="M78 190H330" stroke="#ff3fa4" stroke-width="7"/>
   </g>
   <g font-weight="800" font-size="11" letter-spacing="1.5">
-    <text x="90" y="16" fill="#b6ff7a" transform="rotate(90 90 16)">BEACH RD</text>
-    <text x="344" y="16" fill="#b6ff7a" transform="rotate(90 344 16)">SECOND RD</text>
+    <text x="90" y="88" fill="#b6ff7a" transform="rotate(90 90 88)">BEACH RD</text>
+    <text x="344" y="88" fill="#b6ff7a" transform="rotate(90 344 88)">SECOND RD</text>
     <text x="250" y="62" fill="rgba(255,255,255,.45)">SOI 5</text>
     <text x="250" y="292" fill="rgba(255,255,255,.45)">SOI 7</text>
     <text x="250" y="372" fill="rgba(255,255,255,.35)">SOI 8</text>
@@ -321,7 +327,7 @@ function map(){
     <circle r="16" fill="rgba(255,63,164,.3)"><animate attributeName="r" values="10;26;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="2s" repeatCount="indefinite"/></circle>
     <circle r="7" fill="#fff" stroke="#ff3fa4" stroke-width="3"/>
     <rect x="-70" y="-52" width="140" height="30" rx="15" fill="#ff3fa4"/>
-    <text y="-32" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" letter-spacing="2">SECRET GARDEN</text>
+    <text y="-33" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="900" letter-spacing=".5">SECRET GARDEN</text>
   </g>
 </svg>`;
 }

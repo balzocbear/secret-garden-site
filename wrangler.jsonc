@@ -1,8 +1,12 @@
 {
   // Site vitrine du Secret Garden (Soi 6, Pattaya), servi par Cloudflare Workers Static Assets.
+  // worker.js ne s'occupe que des vidéos et des sons : requêtes Range (206), sinon écran noir sur iPhone.
   "name": "secret-garden-site",
   "compatibility_date": "2026-12-01",
+  "main": "./worker.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/stories/*", "/assets/intro/*", "/assets/audio/*"]
   }
 }

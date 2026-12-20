@@ -10,7 +10,7 @@
     + '#ageGate .ag-20{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;border:3px solid #ff3fa4;color:#ff8fd0;font:900 28px system-ui;margin-bottom:12px}'
     + '#ageGate h2{font:900 18px/1.3 system-ui,"Noto Sans Thai",sans-serif;letter-spacing:.04em;margin:0 0 4px}#ageGate h3{font:700 14px/1.4 "Noto Sans Thai",system-ui,sans-serif;color:#cfcfd8;margin:0 0 16px}'
     + '#ageGate p{font-size:13px;color:#c9c9d3;margin:0 0 12px;text-align:left}'
-    + '#ageGate .ag-go{display:block;width:100%;margin:18px 0 10px;padding:15px 12px;border:0;border-radius:99px;background:#ff3fa4;color:#fff;font:900 15px system-ui;letter-spacing:.03em;cursor:pointer}'
+    + '#ageGate .ag-go{display:block;width:100%;margin:18px 0 10px;padding:15px 12px;border:0;border-radius:99px;background:#ff3fa4;color:#fff;font:900 clamp(12px,3.6vw,15px) system-ui;letter-spacing:.02em;cursor:pointer}'
     + '#ageGate .ag-out{display:inline-block;color:#9a9aa8;font-size:14px;text-decoration:underline}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var g = document.createElement('div'); g.id = 'ageGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true');
