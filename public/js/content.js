@@ -8,17 +8,17 @@ window.SG = {
 
   /* ---------- INFOS DU BAR ---------- */
   info: {
-    todo: true,                        // adresse exacte (numéro) à confirmer
+    todo: false,                       // adresse confirmée (fiche Google)
     hoursTodo: false,                  // horaires 16:00 – 02:00 (repris de l'ancien site)
     open: "16:00",                     // heure d'ouverture (Bangkok)
     close: "02:00",                    // heure de fermeture (après minuit = ok)
-    address: "Soi 6, Pattaya, Chonburi",
+    address: "WVVP+26F, Soi 6, Pattaya City, Chon Buri 20150",
     mapQuery: "Secret Garden Bar Soi 6 Pattaya",
-    mapUrl: "",                        // colle ici le lien Google Maps du bar (vide = recherche Google Maps)
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=WVVP%2B26F%20Pattaya",                        // colle ici le lien Google Maps du bar (vide = recherche Google Maps)
     handle: "Secret Garden",           // le nom affiché dans les vidéos
     live: "",                          // lien du LIVE YouTube : rempli = bouton LIVE rouge en haut
     socials: [                         // url "" = lien caché tant qu'il n'est pas mis
-      { name: "Facebook",  icon: "fb", url: "" },
+      { name: "Facebook",  icon: "fb", url: "https://www.facebook.com/p/Secret-Garden-BAR-Soi6-61562011254211/" },
       { name: "Instagram", icon: "ig", url: "" },
       { name: "TikTok",    icon: "tt", url: "" },
       { name: "YouTube",   icon: "yt", url: "" }
