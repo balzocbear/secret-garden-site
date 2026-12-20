@@ -85,18 +85,23 @@ function sfx(kind){
     else if (kind.startsWith('_c')){ tone(+kind.slice(2), +kind.slice(2), .5, .12); }
   } catch (e) {}
 }
+/* vidéo ouverte : la musique du site se tait et on entend la vidéo */
+const svOpen = () => !$('#sv').hidden;
 function setSound(on){
   SND.on = on;
   $$('[data-snd]').forEach(b => b.setAttribute('aria-pressed', on));
-  if (music){ if (on) music.play().catch(() => {}); else music.pause(); }
+  $('.sv-vid').muted = !on;
+  if (music){ if (on && !svOpen()) music.play().catch(() => {}); else music.pause(); }
   if (!on){ [buzz, voice].forEach(a => a && a.pause()); }
 }
 $$('[data-snd]').forEach(b => b.addEventListener('click', () => {
   setSound(!SND.on);
   /* on rallume le son : l'enseigne visible se rallume avec son grésillement */
-  if (SND.on){ const box = $('#intro'); ignite(box && box.isConnected ? $('.in-sign') : $('.hero-sign')); }
+  if (SND.on && !svOpen()){ const box = $('#intro'); ignite(box && box.isConnected ? $('.in-sign') : $('.hero-sign')); }
 }));
-document.addEventListener('visibilitychange', () => { if (SND.on && music) (document.hidden ? music.pause() : music.play().catch(() => {})); });
+document.addEventListener('visibilitychange', () => {
+  if (svOpen()){ const v = $('.sv-vid'); if (document.hidden) v.pause(); else v.play().catch(() => {}); return; }
+  if (SND.on && music) (document.hidden ? music.pause() : music.play().catch(() => {})); });
 document.addEventListener('click', e => {
   const el = e.target.closest('a,button'); if (!el || el.matches('[data-snd]') || el.closest('#enterBtn')) return;
   sfx(el.closest('.bub,#phone') ? 'chime' : el.closest('.gcard,.bento figure,.btn') ? 'open' : 'tap');
@@ -256,14 +261,15 @@ function stories(){
   $('.sv-bars').innerHTML = ST.map(() => '<i><b></b></i>').join('');
 }
 const SV = { i: 0, raf: 0 };
-function sv(i){ layerOpen(); $('#sv').hidden = false; document.body.style.overflow = 'hidden'; svGo(i); }
+function sv(i){ layerOpen(); $('#sv').hidden = false; document.body.style.overflow = 'hidden'; if (music) music.pause(); svGo(i); }
 function svGo(i){
   if (i < 0) i = 0;
   if (i >= ST.length) return svClose();
   SV.i = i; const s = ST[i], vid = $('.sv-vid');
   $$('.sv-bars b').forEach((b, k) => b.style.width = k < i ? '100%' : '0%');
   cancelAnimationFrame(SV.raf); vid.pause();
-  $('.sv-img').hidden = true; vid.poster = s.poster || ''; vid.src = s.video; vid.currentTime = 0; vid.play().catch(() => {});
+  $('.sv-img').hidden = true; vid.poster = s.poster || ''; vid.src = s.video; vid.currentTime = 0; vid.muted = !SND.on;
+  vid.play().catch(e => { if (e.name === 'NotAllowedError' && !vid.muted && svOpen() && SV.i === i){ vid.muted = true; vid.play().catch(() => {}); } });   /* son refusé par le téléphone : on joue en muet */
   SV.last = -1; SV.still = 0; SV.tick = performance.now();
   const step = now => {
     const bar = $$('.sv-bars b')[SV.i], p = vid.duration ? vid.currentTime / vid.duration : 0;
@@ -274,7 +280,7 @@ function svGo(i){
   };
   SV.raf = requestAnimationFrame(step);
 }
-function svClose(fromBack){ layerClosed(fromBack); cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; }
+function svClose(fromBack){ layerClosed(fromBack); cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; if (SND.on && music) music.play().catch(() => {}); }
 $('.sv-x').addEventListener('click', svClose);
 $('.sv-zone.prev').addEventListener('click', () => svGo(SV.i - 1));
 $('.sv-zone.next').addEventListener('click', () => svGo(SV.i + 1));
